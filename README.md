@@ -14,6 +14,22 @@ admin page and stored encrypted.
 Built with React and Vite on the front, an Express API on Node, MongoDB for
 storage, and made to run on Vercel.
 
+## Screenshots
+
+A made up shop running locally on this code, with a month of demo orders in
+it. There are more, one for every back office tab, in
+[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
+![The storefront homepage](docs/screenshots/storefront-home.png)
+
+| Product page | Order and invoice |
+|---|---|
+| ![Software product page](docs/screenshots/storefront-product-software.png) | ![Order page with its sales invoice](docs/screenshots/account-invoice.png) |
+
+| Back office overview | Books and trial balance |
+|---|---|
+| ![Admin overview](docs/screenshots/admin-overview.png) | ![Invoicing and books](docs/screenshots/admin-books.png) |
+
 ## What it does
 
 **For shoppers**
@@ -66,6 +82,7 @@ script printed, set a real password, and follow the tour.
 | [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md) | Putting it on Vercel with MongoDB Atlas, PayPal and UploadThing |
 | [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md) | Using the back office once it is running |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is laid out and how a payment flows through it |
+| [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) | What every page looks like, shopper side and back office |
 | [SECURITY.md](SECURITY.md) | The security model, mapped to the OWASP Top 10, and how to report a problem |
 
 ## Commands
