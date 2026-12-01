@@ -1,0 +1,57 @@
+{
+  "name": "storefront-paypal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A storefront template for physical goods and software downloads, paid through PayPal.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "node --watch server/src/index.js",
+    "dev:all": "concurrently -n web,api -c cyan,magenta \"npm:dev\" \"npm:dev:api\"",
+    "start": "node server/src/index.js",
+    "admin": "node scripts/admin.mjs",
+    "build": "node scripts/sync-headers.mjs && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "node --test \"server/test/*.test.js\"",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "sync:headers": "node scripts/sync-headers.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "mongodb": "^7.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7",
+    "remark-gfm": "^4.0.1",
+    "uploadthing": "^7.7.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react-swc": "^3.11.0",
+    "concurrently": "^10.0.7",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^15.15.0",
+    "mongodb-memory-server": "^11.4.0",
+    "vite": "^6.4.5"
+  },
+  "allowScripts": {
+    "@swc/core@1.16.22": true,
+    "esbuild@0.25.12": true,
+    "mongodb-memory-server": false,
+    "msgpackr-extract": false
+  },
+  "overrides": {
+    "effect": "3.22.4",
+    "@effect/platform": "0.97.3"
+  }
+}
