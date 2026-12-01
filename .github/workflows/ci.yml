@@ -1,0 +1,30 @@
+name: CI
+
+# Lint, test and build every push and pull request, and fail on a known
+# high severity vulnerability in a production dependency.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: vercel.json matches security-headers.js
+        run: git diff --exit-code vercel.json
+      - run: npm run audit:prod
