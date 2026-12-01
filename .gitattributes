@@ -1,0 +1,7 @@
+# Keep LF line endings in the repository whatever the contributor's OS,
+# so diffs and the generated vercel.json do not churn on Windows checkouts.
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
